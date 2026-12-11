@@ -1,0 +1,24 @@
+Kiểm thử trực tiếp trên Chrome, Node v24.18.0, ngày 2026-12-11 (Asia/Bangkok).
+GET /api/rooms trước sửa trả HTTP 200:
+[{"id":1,"name":"Phòng Sen","capacity":6},{"id":2,"name":"Phòng Trúc","capacity":10},{"id":3,"name":"Phòng Mai","capacity":20}]
+
+Thao tác: mở Phòng họp -> Đặt phòng này tại Phòng Điều Hành (id=4)
+-> form hiển thị Phòng Sen, điền nội dung "EX05 trước sửa - Điều Hành"
+-> giữ 2026-12-16, 09:00–10:00 -> bấm Đặt phòng.
+
+Kết quả: form không có thông báo thành công/lỗi; tiến trình npm run server thoát mã 1.
+Log nguyên lỗi thu từ tiến trình API:
+
+file:///C:/Users/ADMIN/Downloads/homework-session-05-bank/ex05/app/server/index.js:50
+    db.prepare('INSERT INTO bookings (room_id, owner, title, date, start_time, end_time) VALUES (?, ?, ?, ?, ?, ?)').run(
+Error: FOREIGN KEY constraint failed
+    at Server.<anonymous> (file:///C:/Users/ADMIN/Downloads/homework-session-05-bank/ex05/app/server/index.js:50:118)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 787,
+  errstr: 'constraint failed'
+}
+
+Nguyên nhân đối chiếu mã trước sửa: Rooms truyền ID=4 không tồn tại;
+BookingForm giữ roomId="4" dù select không có option tương ứng và hiển thị option đầu (Sen).
+POST không bắt lỗi fetch và server không kiểm tra phòng tồn tại trước INSERT.

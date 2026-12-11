@@ -1,0 +1,15 @@
+Lệnh: npm run build
+Thư mục: ex05/app
+Ngày: 2026-12-11, Asia/Bangkok
+Node: v24.18.0
+Exit code: 0
+
+vite v7.1.5 building for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.29 kB
+dist/assets/index-Cmj0ew6L.css    3.21 kB │ gzip:  0.98 kB
+dist/assets/index-BQHcKweR.js   196.46 kB │ gzip: 61.82 kB
+✓ built in 876ms

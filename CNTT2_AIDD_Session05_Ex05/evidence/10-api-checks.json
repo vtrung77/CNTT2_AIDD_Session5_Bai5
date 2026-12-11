@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Bangkok",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Nguồn phòng thật",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Phòng Sen",
+          "capacity": 6
+        },
+        {
+          "id": 2,
+          "name": "Phòng Trúc",
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "name": "Phòng Mai",
+          "capacity": 20
+        }
+      ]
+    },
+    {
+      "name": "Phòng mockup ID 4 bị chặn",
+      "method": "POST",
+      "path": "/api/bookings",
+      "status": 400,
+      "body": {
+        "error": "Phòng không tồn tại"
+      }
+    },
+    {
+      "name": "API còn sống sau ID sai",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Phòng Sen",
+          "capacity": 6
+        },
+        {
+          "id": 2,
+          "name": "Phòng Trúc",
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "name": "Phòng Mai",
+          "capacity": 20
+        }
+      ]
+    },
+    {
+      "name": "JSON lỗi trả 400",
+      "method": "POST",
+      "path": "/api/bookings",
+      "status": 400,
+      "body": {
+        "error": "Thông tin chưa hợp lệ"
+      }
+    },
+    {
+      "name": "Giờ kết thúc không hợp lệ",
+      "method": "POST",
+      "path": "/api/bookings",
+      "status": 400,
+      "body": {
+        "error": "Thông tin chưa hợp lệ"
+      }
+    },
+    {
+      "name": "Đọc lại các lịch đặt từ UI",
+      "method": "GET",
+      "path": "/api/bookings?owner=Nam",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "roomId": 1,
+          "roomName": "Phòng Sen",
+          "owner": "Nam",
+          "title": "Họp nhóm tuần",
+          "date": "2026-12-14",
+          "startTime": "09:00",
+          "endTime": "10:00"
+        },
+        {
+          "id": 2,
+          "roomId": 3,
+          "roomName": "Phòng Mai",
+          "owner": "Nam",
+          "title": "Demo cho khách",
+          "date": "2026-12-15",
+          "startTime": "14:00",
+          "endTime": "15:30"
+        },
+        {
+          "id": 4,
+          "roomId": 1,
+          "roomName": "Phòng Sen",
+          "owner": "Nam",
+          "title": "EX05 UI Sen",
+          "date": "2026-12-16",
+          "startTime": "09:00",
+          "endTime": "10:00"
+        },
+        {
+          "id": 5,
+          "roomId": 2,
+          "roomName": "Phòng Trúc",
+          "owner": "Nam",
+          "title": "EX05 UI Truc",
+          "date": "2026-12-16",
+          "startTime": "09:00",
+          "endTime": "10:00"
+        },
+        {
+          "id": 6,
+          "roomId": 3,
+          "roomName": "Phòng Mai",
+          "owner": "Nam",
+          "title": "EX05 UI Mai",
+          "date": "2026-12-16",
+          "startTime": "09:00",
+          "endTime": "10:00"
+        }
+      ]
+    },
+    {
+      "name": "Trùng lịch Mai trả 409",
+      "method": "POST",
+      "path": "/api/bookings",
+      "status": 409,
+      "body": {
+        "error": "Phòng đã có người đặt trong giờ này"
+      }
+    },
+    {
+      "name": "API tiếp tục hoạt động",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Phòng Sen",
+          "capacity": 6
+        },
+        {
+          "id": 2,
+          "name": "Phòng Trúc",
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "name": "Phòng Mai",
+          "capacity": 20
+        }
+      ]
+    }
+  ]
+}
